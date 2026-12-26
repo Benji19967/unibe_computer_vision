@@ -1,0 +1,9 @@
+[project]
+name = "unibe_computer_vision"
+version = "0.1.0"
+description = "Computer Vision at Uni Bern"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "numpy>=2.5.5",
+]
