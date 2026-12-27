@@ -11,7 +11,8 @@ def gradient_norm(img: np.ndarray, x: int, y: int) -> float:
     """
     Linear approximation of a derivative using discrete differences.
 
-    Not robust to noise.
+    The detection of edges is shifted by 1 pixel -- use Sobel filter
+    remedy.
     """
     dl_dx = img[x, y] - img[x - 1, y]
     dl_dy = img[x, y] - img[x, y - 1]
