@@ -3,6 +3,7 @@ import numpy as np
 from numpy import linalg as LA
 
 CUBES_FILEPATH = "data/cubes.png"
+EDGES_OUTPUT_FILEPATH = "assets/edges.png"
 EDGE_GRADIENT_THRESHOLD = 10
 
 
@@ -19,7 +20,7 @@ def gradient_norm(img: np.ndarray, x: int, y: int) -> float:
 
 
 def is_edge_pixel(img: np.ndarray, x: int, y: int, gradient_func) -> bool:
-    return gradient_func(img, x, y) > EDGE_GRADIENT_THRESHOLD
+    return gradient_func(img, x, y) < EDGE_GRADIENT_THRESHOLD
 
 
 def extract_edges(img: np.ndarray, gradient_func) -> np.ndarray:
@@ -42,6 +43,8 @@ def main():
     gray_image = np.array(gray_image, dtype=np.int8)
 
     edges = extract_edges(gray_image, gradient_norm)
+
+    cv2.imwrite(EDGES_OUTPUT_FILEPATH, 255 * edges)
 
     cv2.imshow("Edges", edges)
     cv2.waitKey(0)
